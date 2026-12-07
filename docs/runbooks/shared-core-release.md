@@ -15,7 +15,7 @@ is unchanged. `deploy/core-release.json` records the reviewed core release and
 | Credentials | `runtime/` (mode 0700): owner password and URL for `operator`, URL of the read-only `arkhiv_reader` role for `core` |
 | Core | service `core`, container `riot-grrrl-core-core-1`: `ARKHIV_COMPATIBILITY=print`, `ARKHIV_PUBLIC=1`, `VHNESS_COLLECTION=riot-grrrl`, archive mounted read-only at `/archive` |
 | Routing | `core` joins the platform network `arkhiv-platform-public-20261004_archive` as `riot-grrrl-core`. The web container's nginx config (`/mnt/spektr/server/data/arkhiv-platform-20261004/runtime/riot-public-nginx.conf`, a host copy of `web/nginx.public.conf`) proxies `/api/` to `riot-grrrl-core:8080` |
-| Legacy API | `arkhiv-platform-public-20261004-riot-public-api-1`, stopped and kept for rollback, with database `riot_grrrl` in `db-fast` |
+| Legacy API | Retired on 2026-12-06: `riot-public-api` is out of the web stack's compose file (`/srv/apps/arkhiv-riot-grrrl/deploy/compose.json`) and the container `arkhiv-platform-public-20261004-riot-public-api-1` is removed. The image of release `d066b4a` and the database `riot_grrrl` in `db-fast` are kept, and the rollback below recreates the container |
 | Cutover evidence | `cutover-20261114/` in the project directory: the pre-cutover dump of `riot_grrrl`, the migration plan and apply receipts, comparisons and the switch script |
 
 The `arkhiv_reader` role has `default_transaction_read_only=on`. `migrate`
@@ -88,6 +88,13 @@ S=/mnt/spektr/server/data/riot-grrrl-core/cutover-20261114/scripts/switch.sh
 bash $S legacy   # start the legacy API, wait for health, point /api at riot-public-api:8080
 bash $S core     # point /api at riot-grrrl-core:8080, check /api/version, stop the legacy API
 ```
+
+When the legacy API container is missing, `legacy` first recreates it from two
+files in `cutover-20261114/host-backups/`: the stack's compose file as it was on
+2026-11-14, and the compose file of release `d066b4a`, the last release that
+deployed the legacy API. It holds the receiver's `deploy.lock` while it does
+that. This step was checked on 2026-12-06 with a dry run only. `core` accepts
+any core version in `/api/version`.
 
 On the legacy API `/api/version` returns 404 and `/api/ready` reports the
 legacy revision. The original nginx config is kept beside the live one as
