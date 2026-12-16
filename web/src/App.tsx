@@ -691,8 +691,13 @@ export default function App() {
         <p>
           Public access is reviewed for each PDF variant. Availability here does
           not grant permission to reuse a document. Rights remain unknown unless
-          stated, and This archive asserts no reuse license. Newly acquired
+          stated, and this archive asserts no reuse license. Newly acquired
           editions remain private until reviewed.
+        </p>
+        <p>
+          This is an independent archive, not run or endorsed by the Internet Archive or the authors of these
+          zines. Money given to SUBCULT pays for hosting and software. It
+          doesn’t go to the authors, and reading is free either way.
         </p>
         <p>
           For corrections or removal requests, contact{" "}
@@ -704,7 +709,7 @@ export default function App() {
       <footer>
         <span>Riot Grrrl Archive · Preserved with Arkhiv</span>
         <a href={id ? "/#about" : "#about"}>About, rights and contact</a>
-        <a href="https://subcult.tv/support">Support SUBCULT’s archive software</a>
+        <a href="https://www.patreon.com/subcult">Support SUBCULT on Patreon</a>
       </footer>
     </main>
   );
