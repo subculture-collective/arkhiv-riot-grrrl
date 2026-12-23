@@ -18,7 +18,7 @@ implements the private pilot, derived from the SUBCULT Go/Vite/PostgreSQL templa
 ## Development and verification
 
 Before previews or tests, read
-`/home/onnwee/.local/share/t3-dev-environments/AGENT-GUIDE.md`.
+`~/.local/share/t3-dev-environments/AGENT-GUIDE.md`.
 Use profile `arkhiv` explicitly from this checkout; snapshots are keyed by this repository root.
 Do not reuse the original archive’s database or storage. Do not relocate an active thread. The isolated preview cannot
 reach Archive.org; future live acquisition needs a separate bounded workflow.

@@ -14,7 +14,7 @@ At narrow widths the feature stacks, the cover catalog reduces to two columns, a
 
 Use the isolated Arkhiv launcher from this exact checkout for synthetic application development. For a frontend review against an already qualified API, set `ARKHIV_DEV_API` when starting Vite; it defaults to `http://127.0.0.1:8080`. This option changes only the development proxy. Production keeps its existing API route and access policy.
 
-The retained private review URL is `http://10.0.0.50:54432/`. It proxies the private Riot Grrrl runtime through an owned loopback SSH tunnel; the archive remains private. No `design` parameter is needed.
+The retained private review URL is `http://192.0.2.50:54432/`. It proxies the private Riot Grrrl runtime through an owned loopback SSH tunnel; the archive remains private. No `design` parameter is needed.
 
 Owner-supplied references remain in [docs/inspo](../inspo/). Their original bytes are tracked as research material. Source URLs and reuse licenses were not supplied. Reference images are not bundled into the application.
 

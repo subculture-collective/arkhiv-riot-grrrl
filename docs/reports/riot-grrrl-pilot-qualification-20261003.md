@@ -14,10 +14,10 @@ Operations helpers are from `a600a2be4dbc796e712ca5fae7301876d5aeb6b3` and
 systemd paths from `718477d`. No documents, binaries, database dumps or credentials
 are tracked in Git.
 
-On Almaz, the project is `riot-grrrl-pilot` at
-`/mnt/spektr/server/data/arkhiv-riot-grrrl`. Originals live under `pilot`,
+On the production server, the project is `riot-grrrl-pilot` at
+`$DATA_ROOT/arkhiv-riot-grrrl`. Originals live under `pilot`,
 private evidence under `qualification`, and managed-job state under
-`operations/state`. The reader binds only `127.0.0.1:54620`; Kvant's retained
+`operations/state`. The reader binds only `127.0.0.1:54620`; the development host's retained
 SSH tunnel exposes `http://127.0.0.1:54621/` for owner review.
 Readiness reports `status: ok`, `stage: archive`, `public: false`, and the exact
 application revision. The API mounts originals read-only and runs as UID/GID
@@ -28,7 +28,7 @@ API: `sha256:672ad7d16af1debf70664d6118c84d43e1ddf983785c208e399d2069fc320567`;
 web: `sha256:c500f192a6288611466b77f09d97e657c65fff72ac77959a791553077c7d6219`;
 reader probe: `sha256:81e548803575641fc642bd040064aae5f7326259e6f0ed3ffc0def6b9bc82f50`.
 
-Initial setup stopped when Almaz's default Docker address pool was exhausted.
+Initial setup stopped when the production server's default Docker address pool was exhausted.
 Existing networks/services were preserved. After checking Docker networks and
 host routes, only the new pilot's acquisition, reader, private edge and temporary
 restore networks received explicit unused /24 ranges at `10.254.20.0/24`,
@@ -89,7 +89,7 @@ at least four and two documents, respectively.
 The native T3 browser displayed the real branded catalog with seven records and
 accent `#9b1459`. It also displayed Girl Germs 3 at page 2 with a painted 919×595
 canvas, no alerts and the correct document canonical URL. Catalog/reader screenshots
-are retained in Kvant's private T3 browser artifacts. The separate isolated browser
+are retained in the development host's private T3 browser artifacts. The separate isolated browser
 suite passed all four desktop/narrow tests, including keyboard focus and visible
 outline. No physical handheld device test is claimed.
 
@@ -108,12 +108,12 @@ these documents. No Caddy route or public domain was activated for this pilot.
 
 ## Independent backup and fresh restore
 
-NUC destination: `/home/onnwee/backups/arkhiv-riot-grrrl`, a separate destination
+Backup destination on the backup host: `~/backups/arkhiv-riot-grrrl`, a separate destination
 from the original Arkhiv backup. The independently verified restore input was
 `auto-20261003T062512Z`: **66 archive files**, catalog dump **194,749 bytes**, SHA-256
 `f5475557edcb7904799b4bf6f670de11530bf9f0c6a8b4f5e7cb93e8e31b71ce`.
 
-The snapshot was fetched from NUC and restored into a new temporary PostgreSQL 17
+The snapshot was fetched from the backup host and restored into a new temporary PostgreSQL 17
 database and filesystem at
 `qualification/riot-grrrl-drill-20261003t062636709421z`. Audit verified 12 assets,
 7 variants and 7 published private documents. The fresh restored reader repeated
@@ -156,7 +156,7 @@ separate from local and hosted code checks.
 
 Stop/disable only `riot-grrrl-*.timer`, and stop only this project's API/web if a
 pilot regression requires withdrawal. Keep the database, original store, raw
-metadata and NUC snapshots. Do not run `down --volumes` against the retained pilot;
+metadata and backup-host snapshots. Do not run `down --volumes` against the retained pilot;
 that operation is limited to the exact generated temporary restore project.
 The inherited framework CLI supports unpublishing a private record without deleting
 its original bytes. Future public release requires a reviewed exact-variant

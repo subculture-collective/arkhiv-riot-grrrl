@@ -5,16 +5,16 @@ Arkhiv core in print compatibility mode, not the API in `backend/`. The frontend
 is unchanged. `deploy/core-release.json` records the reviewed core release and
 `deploy/archive-core.env` pins its immutable image digest.
 
-## Live layout on Almaz
+## Live layout on the production server
 
 | Part | Where |
 |---|---|
-| Compose project | `riot-grrrl-core` in `/mnt/spektr/server/data/riot-grrrl-core/`; its `compose.yml` is `deploy/core-compose.yml` |
+| Compose project | `riot-grrrl-core` in `$DATA_ROOT/riot-grrrl-core/`; its `compose.yml` is `deploy/core-compose.yml` |
 | Settings | `.env` there: `ARCHIVE_ENGINE_IMAGE` (the bootstrap pin), `ARCHIVE_ROOT`, `CORE_SUBNET` |
 | Database | service `db` (PostgreSQL 17, data in `runtime/database`), network alias `riot-grrrl-core-db` |
 | Credentials | `runtime/` (mode 0700): owner password and URL for `operator`, URL of the read-only `arkhiv_reader` role for `core` |
 | Core | service `core`, container `riot-grrrl-core-core-1`: `ARKHIV_COMPATIBILITY=print`, `ARKHIV_PUBLIC=1`, `VHNESS_COLLECTION=riot-grrrl`, archive mounted read-only at `/archive` |
-| Routing | `core` joins the platform network `arkhiv-platform-public-20261004_archive` as `riot-grrrl-core`. The web container's nginx config (`/mnt/spektr/server/data/arkhiv-platform-20261004/runtime/riot-public-nginx.conf`, a host copy of `web/nginx.public.conf`) proxies `/api/` to `riot-grrrl-core:8080` |
+| Routing | `core` joins the platform network `arkhiv-platform-public-20261004_archive` as `riot-grrrl-core`. The web container's nginx config (`$DATA_ROOT/arkhiv-platform-20261004/runtime/riot-public-nginx.conf`, a host copy of `web/nginx.public.conf`) proxies `/api/` to `riot-grrrl-core:8080` |
 | Legacy API | Retired on 2026-12-06: `riot-public-api` is out of the web stack's compose file (`/srv/apps/arkhiv-riot-grrrl/deploy/compose.json`) and the container `arkhiv-platform-public-20261004-riot-public-api-1` is removed. The image of release `d066b4a` and the database `riot_grrrl` in `db-fast` are kept, and the rollback below recreates the container |
 | Cutover evidence | `cutover-20261114/` in the project directory: the pre-cutover dump of `riot_grrrl`, the migration plan and apply receipts, comparisons and the switch script |
 
@@ -27,7 +27,7 @@ and `scripts/apply_print_migration.py` from the arkhiv repository, as rehearsed 
 arkhiv#49. Document IDs, variant IDs and URLs are the legacy ones. The site no longer reads
 `db-fast/riot_grrrl`; keep it for the legacy rollback below.
 
-Set `c="docker compose --project-directory /mnt/spektr/server/data/riot-grrrl-core -p riot-grrrl-core"`
+Set `c="docker compose --project-directory $DATA_ROOT/riot-grrrl-core -p riot-grrrl-core"`
 for the commands below.
 
 ## Automatic core deploys
@@ -47,7 +47,7 @@ the `core` job runs before the web job, provided the repository variable
    version and the core's revision); CI refuses it if its layers differ from the
    pin's;
 3. sends the image to the `arkhiv-riot-grrrl-core` receiver profile with its own
-   key (`HOMELAB_CORE_DEPLOY_KEY`) and runs `deploy REVISION`. On Almaz the
+   key (`HOMELAB_CORE_DEPLOY_KEY`) and runs `deploy REVISION`. On the production server the
    receiver takes a validated dump of the core database
    (`~/.local/libexec/riot-core-predeploy-backup`, keeping the five newest in
    `backups/`), runs `operator migrate` with the new image, swaps `core`, checks
@@ -84,7 +84,7 @@ switch script writes the nginx config in place, because it is a single-file bind
 mount, and reloads nginx without recreating the web container:
 
 ```sh
-S=/mnt/spektr/server/data/riot-grrrl-core/cutover-20261114/scripts/switch.sh
+S=$DATA_ROOT/riot-grrrl-core/cutover-20261114/scripts/switch.sh
 bash $S legacy   # start the legacy API, wait for health, point /api at riot-public-api:8080
 bash $S core     # point /api at riot-grrrl-core:8080, check /api/version, stop the legacy API
 ```

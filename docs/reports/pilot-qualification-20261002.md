@@ -39,18 +39,18 @@ remain explicit. Private review does not establish permission for a public relea
 
 ## Homelab destinations
 
-- Primary: **Almaz**, `/mnt/spektr/server/data/arkhiv/pilot`, on the Spektr SSD
+- Primary: **the production server**, `$DATA_ROOT/arkhiv/pilot`, on the data SSD
   (`/dev/sde1`; approximately 183 GiB available when selected). The acquisition
   operator owns its files as UID/GID 1000. Promoted originals have mode 0400;
   application serving uses a read-only mount.
-- Independent backup: **NUC**, `/home/onnwee/backups/arkhiv`, on `/dev/sdb2`,
+- Independent backup: **the backup host**, `~/backups/arkhiv`, on `/dev/sdb2`,
   approximately 103 GiB available when selected. Directory mode is 0700.
-- Qualified snapshot: `pilot-qualified-20261002` on NUC; **148 archive files**
+- Qualified snapshot: `pilot-qualified-20261002` on the backup host; **148 archive files**
   and an **827,040-byte PostgreSQL custom dump**. The manifest verifies every
   file and the database dump. Both hosts are in the same homelab; this is an
   independent host/disk copy, with no off-site copy or scheduled retention claim.
 
-The private Compose project on Almaz runs PostgreSQL 17 with a matching backup
+The private Compose project on the production server runs PostgreSQL 17 with a matching backup
 client. Web ingress binds only `127.0.0.1:54610`. Catalog/API networking is internal;
 a separate operator profile permits bounded acquisition. Browser connections are
 restricted to the same origin by CSP. Credentials are in a private `.env` and do
@@ -64,9 +64,9 @@ claimed as deployed runtime images.
 
 ## Independent restore proof
 
-The final snapshot was transferred to NUC, checked there, then fetched back from
-NUC into a separate staging location. Restore used a new archive root
-`/mnt/spektr/server/data/arkhiv/qualification/restored-final-20261002` and fresh
+The final snapshot was transferred to the backup host, checked there, then fetched back from
+the backup host into a separate staging location. Restore used a new archive root
+`$DATA_ROOT/arkhiv/qualification/restored-final-20261002` and fresh
 PostgreSQL database `arkhiv_restore_final_20261002`.
 
 The restored catalog exactly matched the final primary API response: 25 documents,
@@ -115,7 +115,7 @@ Attached evidence:
 - [primary-reader.png](https://git.subcult.tv/attachments/0e4243f8-7825-4ff5-8eb7-ab960e770122)
 
 Detailed local acquisition/recovery evidence is under
-`~/.local/state/arkhiv/implementation-20261002/` on Kvant. Acquired documents,
+`~/.local/state/arkhiv/implementation-20261002/` on the development host. Acquired documents,
 generated stores, database dumps, and credentials are excluded from Git.
 
 ## Operating boundary and next work
@@ -126,11 +126,11 @@ a second real archive/discovery, curator accounts, scheduled backup monitoring,
 retention, periodic restore practice, and improved OCR remain follow-up work.
 The existing Gitea roadmap keeps those phases separate.
 
-The primary site is inspectable from Kvant through the task's SSH forward at
+The primary site is inspectable from the development host through the task's SSH forward at
 `http://127.0.0.1:54611/`; the restored copy is at `http://127.0.0.1:54613/`.
 Those forwards depend on the current SSH session. To reopen the primary forward,
-run `ssh -N -L 127.0.0.1:54611:127.0.0.1:54610 almaz`.
+run `ssh -N -L 127.0.0.1:54611:127.0.0.1:54610 production-server`.
 To stop this pilot, run `docker compose --project-name arkhiv-pilot down` from
-`/mnt/spektr/server/data/arkhiv` on Almaz. Do not use `--volumes` or delete archive
+`$DATA_ROOT/arkhiv` on the production server. Do not use `--volumes` or delete archive
 roots/backups. Keep restored storage as qualification evidence. No other service
 needs to be stopped or reconfigured.

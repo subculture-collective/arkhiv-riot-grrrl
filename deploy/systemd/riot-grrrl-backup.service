@@ -1,3 +1,4 @@
+# Replace DATA_ROOT with the absolute path of the data directory (see docs/runbooks/managed-operations.md) before installing.
 [Unit]
 Description=Riot Grrrl Archive backup job
 After=network-online.target docker.service
@@ -7,7 +8,7 @@ Wants=network-online.target
 Type=oneshot
 User=onnwee
 Group=onnwee
-ExecStart=/usr/bin/python3 /mnt/spektr/server/data/arkhiv-riot-grrrl/operations/runner.py backup --config /mnt/spektr/server/data/arkhiv-riot-grrrl/operations/config.json
+ExecStart=/usr/bin/python3 DATA_ROOT/arkhiv-riot-grrrl/operations/runner.py backup --config DATA_ROOT/arkhiv-riot-grrrl/operations/config.json
 TimeoutStartSec=20min
 MemoryMax=512M
 CPUQuota=50%

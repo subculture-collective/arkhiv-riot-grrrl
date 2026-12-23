@@ -187,11 +187,11 @@ complete document-preservation and reading path.
 ## Remaining operational decisions
 
 The reviewed manifest selects 25 documents, 26 PDF variants, and 17 OCR companions
-(31,039,265 planned bytes). Originals live on Almaz at
-`/mnt/spektr/server/data/arkhiv/pilot`; independent backups live on NUC at
-`/home/onnwee/backups/arkhiv`. The current pilot is private. Item-level rights and
+(31,039,265 planned bytes). Originals live on the production server at
+`$DATA_ROOT/arkhiv/pilot`; independent backups live on the backup host at
+`~/backups/arkhiv`. The current pilot is private. Item-level rights and
 a public release decision remain open. All 26 PDF variants passed extraction; 24 documents
 have page text and one has document-level OCR without page mapping. See the
-[operator runbook](../runbooks/pilot-operations.md). The independent NUC restore, rendered reader checks with Archive.org blocked,
+[operator runbook](../runbooks/pilot-operations.md). The independent backup-host restore, rendered reader checks with Archive.org blocked,
 and hosted CI passed; evidence is in the qualification report. Public ingress and
 scheduled preservation operations remain follow-up work.

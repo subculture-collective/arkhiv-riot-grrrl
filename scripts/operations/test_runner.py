@@ -28,7 +28,7 @@ class OperationsTest(unittest.TestCase):
         self.root = Path(self.temp.name)
 
     def config(self):
-        return {k: str(self.root) for k in ('project', 'archive', 'staging', 'state', 'backup_root')} | {'backup_host': 'nuc', 'minimum_free_bytes': 1, 'revision': 'test'}
+        return {k: str(self.root) for k in ('project', 'archive', 'staging', 'state', 'backup_root')} | {'backup_host': 'backup-host', 'minimum_free_bytes': 1, 'revision': 'test'}
 
     def test_large_collection_deadline_is_bounded(self):
         with patch.object(runner.time, 'monotonic', return_value=100):
@@ -169,7 +169,7 @@ class OperationsTest(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             r.command(['echo', 'secret'])
         with self.assertRaises(ValueError):
-            runner.Runner(self.config() | {'backup_host': 'nuc;bad'})
+            runner.Runner(self.config() | {'backup_host': 'backup-host;bad'})
 
 
 if __name__ == '__main__':

@@ -106,7 +106,7 @@ class DeduplicatedSnapshotsTest(unittest.TestCase):
         runner.atomic(state / 'latest-backup.json', previous)
         calls = []
         config = {k: str(self.root) for k in ('project', 'archive', 'staging', 'backup_root')}
-        config.update(state=str(state), backup_host='nuc', minimum_free_bytes=1, deduplicate_backup=True, maximum_snapshot_bytes=1024, maximum_staging_bytes=1024, maximum_backup_bytes=1024)
+        config.update(state=str(state), backup_host='backup-host', minimum_free_bytes=1, deduplicate_backup=True, maximum_snapshot_bytes=1024, maximum_staging_bytes=1024, maximum_backup_bytes=1024)
         result = runner.Runner(config, execute=lambda args: calls.append(args)).run('backup')
         self.assertEqual(result['status'], 'failed')
         self.assertEqual(calls, [])
@@ -142,7 +142,7 @@ class DeduplicatedSnapshotsTest(unittest.TestCase):
                 return subprocess.check_output(actual, text=True)
             self.fail('unexpected command')
         config = {k: str(self.root) for k in ('project', 'archive')}
-        config.update(staging=str(staging), state=str(state), backup_root=str(remote), backup_host='nuc', minimum_free_bytes=1, remote_script='/private/runner.py')
+        config.update(staging=str(staging), state=str(state), backup_root=str(remote), backup_host='backup-host', minimum_free_bytes=1, remote_script='/private/runner.py')
         result = runner.Runner(config, execute=execute).run('backup')
         self.assertEqual(result['status'], 'failed')
         self.assertEqual(json.loads((state / 'latest-backup.json').read_text()), previous)

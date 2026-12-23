@@ -37,14 +37,14 @@ some text difficult to read. Qualification must retain that limitation.
    source items and confirm reviewed editions stay stable and new changes require review.
 6. Verify every preserved PDF by download hash and painted reader canvas while
    Archive.org is blocked; exercise scoped search and a narrow reader.
-7. Back up catalog, originals and source history to the independent NUC; fetch that
+7. Back up catalog, originals and source history to the independent backup host; fetch that
    backup into a fresh database/store, compare editorial state and hashes, and repeat reading.
 8. Commit/push qualification evidence and open a linked PR; record hosted CI separately.
 
 ## Isolation and release
 
-Use Almaz `/mnt/spektr/server/data/arkhiv-riot-grrrl`, loopback web port 54620,
-and NUC `/home/onnwee/backups/arkhiv-riot-grrrl`. These separate destinations were confirmed and are now active. Do not change or restart the existing Arkhiv deployment.
+Use the production server `$DATA_ROOT/arkhiv-riot-grrrl`, loopback web port 54620,
+and the backup host `~/backups/arkhiv-riot-grrrl`. These separate destinations were confirmed and are now active. Do not change or restart the existing Arkhiv deployment.
 Use the Arkhiv T3 recipe explicitly from this root; the original thread remains
 in its own checkout. Acquisition requires a separate outbound workflow.
 

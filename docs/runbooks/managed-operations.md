@@ -1,15 +1,17 @@
 # Managed preservation jobs
 
 The repository provides audit, independent backup, monitoring, dry-run retention, source-update and fresh-restore jobs in `scripts/operations/runner.py`, with systemd units under `deploy/systemd/`.
-These units target the existing Almaz private pilot. Installing code does not prove
+These units target the existing production-server private pilot. Installing code does not prove
 that a timer has fired; retain timer trigger times, journal results and job receipts.
 
-Copy the runner to `/mnt/spektr/server/data/arkhiv/operations/runner.py` on Almaz
-and `/home/onnwee/backups/arkhiv/operations/runner.py` on NUC. Adapt
-`deploy/operations.example.json` into Almaz's private `operations/config.json`.
+Copy the runner to `$DATA_ROOT/arkhiv/operations/runner.py` on the production server
+and `~/backups/arkhiv/operations/runner.py` on the backup host. Adapt
+`deploy/operations.example.json` into the production server's private `operations/config.json`.
 Set `revision` to the full deployed source commit. Keep configuration and state
 operator-owned and private. The runner reads the existing Compose configuration;
 it does not copy or print database credentials.
+
+Before installing, replace `DATA_ROOT` in each service file with the absolute data directory on the production server (the example configuration uses `/srv/data`; set `backup_host` and `backup_root` to the backup host's SSH name and directory).
 
 Install only the six supplied service/timer pairs. Audit runs daily at 02:00,
 backup at 03:00, retention planning at 03:40, and monitoring every 15 minutes,
@@ -21,7 +23,7 @@ CLI writes also retain the archive's writer lock.
 Audit verifies every cataloged original and published reader manifest. Backup
 requires at least 2 GiB free locally and remotely, creates a new portable snapshot,
 checks its dump and complete file inventory, transfers to a separate `.incoming-`
-directory on NUC, verifies there, then promotes the verified directory. An interrupted
+directory on the backup host, verifies there, then promotes the verified directory. An interrupted
 transfer remains partial evidence. The receipt names the independent verified host
 and destination. Failed runs retain the prior last-success timestamp.
 
@@ -46,7 +48,7 @@ keep receipts and incomplete directories for investigation. To revert this autom
 stop only `arkhiv-{audit,backup,retention,monitor,update,restore}.timer` and retain archive, database,
 independent backups and prior application images.
 
-NUC provides another host and disk, but shares the homelab's physical risk. A future
+The backup host provides another host and disk, but shares the homelab's physical risk. A future
 off-site option is an encrypted copy of complete snapshots to an operator-selected
 remote storage destination, with independent checksum verification and a tested
 restore. No off-site account, transfer or third copy is activated by these jobs.
@@ -60,7 +62,7 @@ Recurring restore drills and source-refresh jobs are implemented and have initia
 ## Recurring fresh restore
 
 `scripts/operations/restore_drill.py` fetches the latest independently verified
-NUC snapshot into a new qualification directory. It validates the snapshot name,
+backup-host snapshot into a new qualification directory. It validates the snapshot name,
 destination and manifest, then creates a separate Compose project with a fresh
 PostgreSQL 17 database and archive destination. The drill network is internal,
 with no published ports or access to Archive.org. It uses synthetic credentials
@@ -86,7 +88,7 @@ proof does not establish a full month of unattended operation.
 `make test-restore-browser` verifies the scheduled browser probe against the
 isolated two-collection synthetic stack. The ordinary operations suite checks
 backup destination confinement and cleanup after partial stack creation. A real
-NUC restore still requires its independent live receipt.
+backup-host restore still requires its independent live receipt.
 
 Public staging can set `public_readiness_url` and `public_revision` in the private operations configuration. The monitor requires HTTP 200, `status: ok`, public mode, and the exact qualified revision. A failed or mismatched response uses the existing preservation notice and recovery path. After ingress activation, point the check at the actual public domain.
 

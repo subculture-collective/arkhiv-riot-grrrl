@@ -74,7 +74,7 @@ proves current access withdrawal, not retraction of copies already downloaded.
 The initial Python-default readiness request returned 403, while requests with an
 explicit Arkhiv monitor user agent and JSON Accept header returned 200. The runner
 now uses that identified request and still checks public mode/exact revision. The
-failed receipt remains; NUC's existing ntfy receiver cached the failure and recovery
+failed receipt remains; the backup host's existing ntfy receiver cached the failure and recovery
 as rows 19055/19056. Receiver cache evidence does not prove a user saw the messages.
 The corrected monitor returned no problems at 01:53:59 UTC.
 
@@ -84,7 +84,7 @@ Scoped rollback triggers are private-byte exposure, an approved-original hash mi
 
 ## Preservation and recovery
 
-Pre-release NUC snapshot `auto-20261003T013906Z` independently verified 323 archive
+Pre-release backup-host snapshot `auto-20261003T013906Z` independently verified 323 archive
 files and a 2,873,431-byte dump, SHA-256
 `9ca795c7de6135d12d9468e104d275b57382a55642aaf6c7e5b5342d7ec8fec9`.
 After release/revocation/reapproval, `auto-20261003T015516Z` independently verified
@@ -93,7 +93,7 @@ After release/revocation/reapproval, `auto-20261003T015516Z` independently verif
 Qualified restore/pre-release snapshots are explicitly pinned; retention planning
 keeps them and the newest good snapshot. Pruning remains dry-run and deleted no bytes.
 
-The earlier actual timer-triggered fresh restore from NUC snapshot
+The earlier actual timer-triggered fresh restore from backup-host snapshot
 `auto-20261003T012109Z` verified both collections: 40 documents/41 variants/73 assets,
 all 41 hashes/downloads/rendered PDFs with source access blocked, and exact document,
 variant, asset, editorial and access-history rows. Its separate
@@ -104,12 +104,12 @@ restore input; this is not a claim that the later post-release snapshot was rest
 
 Safe code/qualification reports are committed; originals, raw metadata, database
 dumps, credentials and generated evidence remain outside Git. Primary release
-receipts/screenshots are on Almaz under
-`/mnt/spektr/server/data/arkhiv/qualification/public-release-20261003`; independent
-backup verification is on NUC; native screenshots and TLS/observation receipts are
-on Kvant under `~/.local/state/arkhiv/execution-20261003`.
+receipts/screenshots are on the production server under
+`$DATA_ROOT/arkhiv/qualification/public-release-20261003`; independent
+backup verification is on the backup host; native screenshots and TLS/observation receipts are
+on the development host under `~/.local/state/arkhiv/execution-20261003`.
 
-Canonical Almaz/NUC deployment facts are maintained in Machinum's Arkhiv notes.
+Canonical production-server and backup-host deployment facts are maintained in the Arkhiv section of the private operations notes.
 The required full isolated `make verify`, race-enabled updates/recovery and four
 isolated desktop/narrow browser checks passed. These deterministic gates, hosted
 CI, actual domain, source-blocked reading, independent receiving-host backup and

@@ -4,7 +4,7 @@ The product retains its branded frontend and native backend. The viewer package 
 
 ## Required verification
 
-Host: sputnik. Source: `/tmp/arkhiv-consumers/arkhiv-riot-grrrl`. Base revision: `e9b1bbf2aaec1a6ca7111b8ecb975a9c30ee1360` with the viewer changes uncommitted during verification. The isolated shared launcher used profile `arkhiv`, disposable PostgreSQL, and the repository `make verify` gate. Run 23328 exited 0 after the final source changes. Go checks, database integration, frontend checks and build, and package provenance checks passed. Hosted CI is waived while Kvant is unavailable.
+Host: the Linux workstation. Source: `/tmp/arkhiv-consumers/arkhiv-riot-grrrl`. Base revision: `e9b1bbf2aaec1a6ca7111b8ecb975a9c30ee1360` with the viewer changes uncommitted during verification. The isolated shared launcher used profile `arkhiv`, disposable PostgreSQL, and the repository `make verify` gate. Run 23328 exited 0 after the final source changes. Go checks, database integration, frontend checks and build, and package provenance checks passed. Hosted CI is waived while the development host is unavailable.
 
 The new database regression verifies creator and original-date filtering before pagination (26 matching records and six records on the second page), preservation of partial/unknown dates without date bounds, source dates independent of editorial overrides, invalid date bounds returning 400, and public exclusion of unapproved variants.
 
@@ -32,4 +32,4 @@ Full `make verify` passed in an isolated T3 snapshot for these exact dependency
 locks and core receipt. The print dump/restore checks used an explicitly
 disposable PostgreSQL 15 service matching the tools image's pg_dump client; the
 earlier PostgreSQL 17 client mismatch was a launcher failure, not a passing test.
-Hosted CI remains owner-waived during the Kvant outage.
+Hosted CI remains owner-waived during the development-host outage.

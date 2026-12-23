@@ -62,7 +62,7 @@ new acquisition or duplication. Other fixtures cover changed bytes, exclusions,
 failed baselines, removals and durable payload backoff. This is synthetic addition
 proof; no real new source item is claimed.
 
-The actual Almaz update timer ran **01:35:12–01:36:29 UTC**. Operator source
+The actual production-server update timer ran **01:35:12–01:36:29 UTC**. Operator source
 `03c3306c013f517dd014e9294aa04af6b127df74` checked both sources: 165 and 5,337 files,
 zero added/content/metadata/removed/uncertain changes, and zero acquisitions.
 This controlled initial timer qualification bypassed cadence explicitly while
@@ -73,12 +73,12 @@ been observed.
 
 ## Independent backup and fresh recovery
 
-NUC independently verified snapshot `auto-20261003T012109Z`: **317 archive files**,
+The backup host independently verified snapshot `auto-20261003T012109Z`: **317 archive files**,
 **2,444,342-byte catalog dump**, SHA-256
 `6615196d1be1cdd51e11d2d64c6c3eb5e13f97447e4b77101783069ed6da0d53`.
-The restore timer ran **01:37:21–01:38:27 UTC**, fetched that exact NUC snapshot,
+The restore timer ran **01:37:21–01:38:27 UTC**, fetched that exact backup-host snapshot,
 verified it, and created fresh storage/database in
-`qualification/arkhiv-drill-20261003t013723295175z` on Almaz.
+`qualification/arkhiv-drill-20261003t013723295175z` on the production server.
 
 Audit matched **73 assets, 41 variants and 40 private-published documents**.
 The restored reader matched all **41 PDF download hashes/sizes** and painted all
@@ -112,9 +112,9 @@ proof are separate from those fixtures. Public staging separately denies all
 second-archive routes; its [report](public-release-staging-20261003.md) records that
 boundary. Public-domain activation/qualification subsequently passed #33–#34; see [the public report](public-release-qualification-20261003.md).
 
-Private evidence is on Kvant under `~/.local/state/arkhiv/execution-20261003`
-and on Almaz under `/mnt/spektr/server/data/arkhiv/qualification`, including the
+Private evidence is on the development host under `~/.local/state/arkhiv/execution-20261003`
+and on the production server under `$DATA_ROOT/arkhiv/qualification`, including the
 scheduled refresh, independent restore, catalog comparison and reader screenshots.
 Acquired documents, generated stores and database dumps remain outside Git.
-Canonical Almaz/NUC facts are committed in Machinum's Arkhiv operations notes;
+Canonical production-server and backup-host facts are committed in the Arkhiv operations section of the private operations notes;
 shared host briefing edits and generated offline files were preserved.

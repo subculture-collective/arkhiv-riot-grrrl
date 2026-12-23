@@ -5,7 +5,7 @@ main, `.github/workflows/mirror-ci.yml` runs the full repository verification an
 the browser suite, and builds the production images without registry or
 deployment credentials. On main pushes and manual dispatches,
 `.github/workflows/deploy.yml` builds the frontend image, publishes it to GitHub
-Packages, joins the tailnet and streams it to the existing Almaz service. When
+Packages, joins the tailnet and streams it to the existing production-server service. When
 the core pin changes it first deploys the shared core (see
 [`runbooks/shared-core-release.md`](runbooks/shared-core-release.md)). The Gitea
 `verify` workflow still runs the verification on main but no longer deploys.
@@ -38,7 +38,7 @@ audiovisual review, independent restore and deployment remain separate evidence.
 
 The public image sets `CORE_UPSTREAM` to `riot-grrrl-core:8080` at build time,
 using Docker DNS to reach the core's alias on the platform network. The default
-`api:8080` remains suitable for the isolated local stack. On Almaz the receiver
+`api:8080` remains suitable for the isolated local stack. On the production server the receiver
 uses a locally reviewed Compose baseline and its registered runtime guard, so
 it can deploy without reading sibling services' private env files.
 

@@ -1,13 +1,13 @@
 # Managed archive, public release, and second-archive plan
 
-Status: managed operations and the second real archive are qualified. The six scoped timers have completed initial audit, backup, retention planning, monitoring, source-check and restore runs. NUC recorded notification qualification messages. The A-Info pilot preserves 15 issues alongside the first 25 documents, with all 41 variants verified and rendered after a fresh independent restore. See [second-archive qualification](../reports/second-archive-qualification-20261003.md).
+Status: managed operations and the second real archive are qualified. The six scoped timers have completed initial audit, backup, retention planning, monitoring, source-check and restore runs. The backup host recorded notification qualification messages. The A-Info pilot preserves 15 issues alongside the first 25 documents, with all 41 variants verified and rendered after a fresh independent restore. See [second-archive qualification](../reports/second-archive-qualification-20261003.md).
 
 The owner approved public reading/downloads for the exact first-archive 26 variants, with unknown rights and no asserted reuse license. Public allowlisting, branding, monitoring, owner-authorized activation and actual-domain qualification are complete under #30–#34. The ten-minute initial window passed with 21 healthy samples; all 26 PDFs and private/revoked routes were checked through the actual HTTPS domain. See [public qualification](../reports/public-release-qualification-20261003.md).
 
 The first private pilot is qualified. PRs #18, #19 and #20 are merged; the
 homelab runtime identifies merged revision `6470472`, verified on October 2. The working
-archive remains on Almaz at `/mnt/spektr/server/data/arkhiv/pilot`, with independent
-backups on NUC at `/home/onnwee/backups/arkhiv`.
+archive remains on the production server at `$DATA_ROOT/arkhiv/pilot`, with independent
+backups on the backup host at `~/backups/arkhiv`.
 
 [Gitea roadmap #17](https://git.subcult.tv/subculture-collective/arkhiv/issues/17)
 is the delivery index. Individual issues own detailed acceptance criteria and
@@ -26,11 +26,11 @@ implementation dependencies can proceed in parallel with operator decisions.
 
 | Issue | Outcome | Dependencies |
 | --- | --- | --- |
-| [#22](https://git.subcult.tv/subculture-collective/arkhiv/issues/22) | Schedule bounded archive integrity audits on Almaz | #21 |
-| [#23](https://git.subcult.tv/subculture-collective/arkhiv/issues/23) | Schedule verified catalog and file backups from Almaz to NUC | #21, #22 |
+| [#22](https://git.subcult.tv/subculture-collective/arkhiv/issues/22) | Schedule bounded archive integrity audits on the production server | #21 |
+| [#23](https://git.subcult.tv/subculture-collective/arkhiv/issues/23) | Schedule verified catalog and file backups from the production server to the backup host | #21, #22 |
 | [#24](https://git.subcult.tv/subculture-collective/arkhiv/issues/24) | Add backup retention, capacity checks and a documented off-site option | #23 |
 | [#25](https://git.subcult.tv/subculture-collective/arkhiv/issues/25) | Monitor archive jobs and notify on failed or stale preservation runs | #22, #23 |
-| [#26](https://git.subcult.tv/subculture-collective/arkhiv/issues/26) | Run recurring isolated restore drills from the independent NUC backup | #23, #25, #24 |
+| [#26](https://git.subcult.tv/subculture-collective/arkhiv/issues/26) | Run recurring isolated restore drills from the independent backup-host backup | #23, #25, #24 |
 | [#27](https://git.subcult.tv/subculture-collective/arkhiv/issues/27) | Persist source inventories and detect added, changed and removed archive files | #21 |
 | [#28](https://git.subcult.tv/subculture-collective/arkhiv/issues/28) | Acquire eligible source changes and queue additions for editorial review | #27 |
 | [#29](https://git.subcult.tv/subculture-collective/arkhiv/issues/29) | Schedule incremental refresh jobs for archives that are still growing | #28, #23, #25 |
@@ -114,7 +114,7 @@ disposable PostgreSQL; bounded multi-item discovery and complete-query failure c
 Fixture checks cover job interruption, overlap, disk/transport/checksum failure,
 complete-inventory boundaries, evolving sources, publication exclusion, and safe
 restore/pruning. Live proof records source/runtime/destination identity, natural
-timer invocation, verified NUC snapshots, receiver-observed notifications, native
+timer invocation, verified backup-host snapshots, receiver-observed notifications, native
 reader rendering and fresh restore. Synthetic additions prove change behavior;
 an actual unchanged-source check does not prove that a real new document appeared.
 

@@ -3,13 +3,13 @@
 ## Destinations and access
 
 The user authorized homelab placement on October 2, 2026. The working archive is
-Almaz `/mnt/spektr/server/data/arkhiv/pilot` on the Spektr SSD. Independent dated
-backups live on NUC `/home/onnwee/backups/arkhiv`. These are different hosts and
+the production server `$DATA_ROOT/arkhiv/pilot` on the data SSD. Independent dated
+backups live on the backup host `~/backups/arkhiv`. These are different hosts and
 disks; both remain in the same homelab. A future off-site copy would protect against
 loss of the whole site.
 
-Almaz's private pilot service/configuration lives under
-`/mnt/spektr/server/data/arkhiv`. The site binds to Almaz loopback port 54610.
+The production server's private pilot service/configuration lives under
+`$DATA_ROOT/arkhiv`. The site binds to the production server's loopback port 54610.
 Use an SSH tunnel to inspect it. No public hostname or ingress is configured.
 The API/database network has no outbound route. Only the separately invoked
 operator container joins the acquisition network. Preserve those boundaries.
@@ -76,17 +76,17 @@ derivatives into a new directory. It writes `complete.json` only after success,
 with the catalog dump checksum and checksums for every copied archive file.
 An incomplete directory remains evidence and is never treated as a valid backup.
 
-Transfer the completed directory to a new dated directory on NUC using SSH/rsync.
+Transfer the completed directory to a new dated directory on the backup host using SSH/rsync.
 Verify the transferred manifest before relying on it. Keep existing backups;
 retention/deletion policy and scheduled backup automation are later operating work.
-Fetch the recovery input from NUC into a new directory on Almaz for restore proof.
+Fetch the recovery input from the backup host into a new directory on the production server for restore proof.
 
 Create a fresh empty database with the matching PostgreSQL major version and set
 its private `DATABASE_URL`. Use a new archive directory; restore refuses an
 existing destination or database with tables.
 
 ```sh
-arkhiv restore --backup /private/backup-fetched-from-nuc --destination /private/fresh-restored-archive
+arkhiv restore --backup /private/backup-fetched-from-backup-host --destination /private/fresh-restored-archive
 ARKHIV_ARCHIVE=/private/fresh-restored-archive arkhiv audit
 ```
 

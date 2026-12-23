@@ -36,9 +36,9 @@ These checks prove the observed reader and download behavior; a sustained public
 observation window remains a separate gate.
 
 Runtime receipts are under
-`/mnt/spektr/server/data/arkhiv-platform-20261004/qualification` on Almaz.
-The fresh public checkpoint `public-20261004T084653Z` reached NUC and was restored
-independently on Kuznya. Every one of the 17 Riot Grrrl table counts matched,
+`$DATA_ROOT/arkhiv-platform-20261004/qualification` on the production server.
+The fresh public checkpoint `public-20261004T084653Z` reached the backup host and was restored
+independently on the CI VM. Every one of the 17 Riot Grrrl table counts matched,
 including 23 public access events. The exact public backend served all 23
 restored PDFs with matching byte sizes and SHA-256 hashes, using a SELECT-only
 role and read-only archive. Recurring public monitoring is enabled and passed

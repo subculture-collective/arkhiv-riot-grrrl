@@ -19,7 +19,7 @@ A-Info is preserved and privately reviewed; none of its variants is public appro
 | Revocation | Temporary first-variant restriction denied conditional/range document and asset routes; originals remained and the exact reviewed manifest was reapproved |
 | Public readiness | HTTP 200, public mode and exact API revision checked by the existing preservation monitor; no problems |
 | Caddy candidate | Full current configuration plus the proposed Arkhiv import validated; live config hash remained `0849b154e5645241ffc464116de95f4591b851d6726d684a3832305dcbe3529f` |
-| Pre-release NUC backup | `auto-20261003T012109Z`, 317 archive files, 2,444,342-byte catalog dump, SHA-256 `6615196d1be1cdd51e11d2d64c6c3eb5e13f97447e4b77101783069ed6da0d53` |
+| Pre-release backup-host backup | `auto-20261003T012109Z`, 317 archive files, 2,444,342-byte catalog dump, SHA-256 `6615196d1be1cdd51e11d2d64c6c3eb5e13f97447e4b77101783069ed6da0d53` |
 
 The public API has read-only archive storage, a read-only root filesystem,
 bounded resources, private database networking and a dedicated database role
@@ -53,8 +53,8 @@ uses the retained public images/composition. Publication restriction uses
 and does not claim to retract copies already downloaded. Private services,
 primary catalog, independent backups and restored evidence remain recoverable.
 
-Detailed receipts and screenshots are outside Git on Almaz under
-`/mnt/spektr/server/data/arkhiv/qualification/public-staged-20261003` and on Kvant
+Detailed receipts and screenshots are outside Git on the production server under
+`$DATA_ROOT/arkhiv/qualification/public-staged-20261003` and on the development host
 under `~/.local/state/arkhiv/execution-20261003`. This is initial qualification,
 with no public observation window or long-term schedule soak claimed yet.
 

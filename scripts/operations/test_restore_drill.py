@@ -14,7 +14,7 @@ class RestoreSafetyTest(unittest.TestCase):
         (root / 'qualification').mkdir()
         runner.atomic(root / 'state/latest-backup.json', {'name': 'auto-20261002T000000Z', 'destination': '/independent/auto-20261002T000000Z'})
         runner.atomic(root / 'compose.json', {'services': {'operator': {'image': 'operator:test'}, 'web': {'image': 'web:test'}}})
-        return {'project': str(root), 'archive': str(root), 'staging': str(root), 'state': str(root / 'state'), 'backup_host': 'nuc', 'backup_root': '/independent', 'remote_script': '/helper.py', 'reader_probe_image': 'reader:test', 'minimum_free_bytes': 1}
+        return {'project': str(root), 'archive': str(root), 'staging': str(root), 'state': str(root / 'state'), 'backup_host': 'backup-host', 'backup_root': '/independent', 'remote_script': '/helper.py', 'reader_probe_image': 'reader:test', 'minimum_free_bytes': 1}
 
     def test_rejects_unexpected_snapshot_destination_before_transport(self):
         with tempfile.TemporaryDirectory() as directory:
