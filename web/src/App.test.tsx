@@ -18,6 +18,7 @@ describe("catalog before the API responds", () => {
     });
     const html = renderToString(<App />);
     expect(html).toContain("Loading the archive");
+    expect(html).toContain('href="https://archive.org/donate/"');
     expect(html).not.toContain("No documents have been imported");
     expect(html).not.toContain("Download original PDF");
     vi.unstubAllGlobals();

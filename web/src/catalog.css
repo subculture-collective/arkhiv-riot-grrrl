@@ -1487,3 +1487,11 @@ main:has(.document) .masthead {
 .series-links {
   font: 13px/1.5 "Courier New", monospace;
 }
+.about.donate {
+  display: block;
+}
+.about.donate p {
+  max-width: 65ch;
+  margin: 14px 0 0;
+  font-size: 16px;
+}

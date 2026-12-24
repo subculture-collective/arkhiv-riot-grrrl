@@ -680,6 +680,25 @@ export default function App() {
           resolve={favoriteDocument}
         />
       )}
+      {!id && <section className="about donate" aria-labelledby="donate-title">
+        <h2 id="donate-title">Support the Internet Archive</h2>
+        <p>
+          The zines here come from the Internet Archive, a nonprofit library
+          that relies on donations. If they’re useful to you, please consider
+          giving to the Internet Archive. Your money goes straight there, and
+          SUBCULT gets none of it.
+        </p>
+        <p>
+          <a
+            className="button"
+            href="https://archive.org/donate/"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Donate to the Internet Archive ↗
+          </a>
+        </p>
+      </section>}
       {!id && <section className="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About this archive</h2>
         <p>
