@@ -2,7 +2,7 @@
 Description=Schedule Riot Grrrl Archive monitor
 
 [Timer]
-OnCalendar=*:0/15 America/Chicago
+OnCalendar=*:5/15 America/Chicago
 OnActiveSec=150s
 Persistent=true
 AccuracySec=1s

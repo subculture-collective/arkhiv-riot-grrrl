@@ -144,6 +144,7 @@ class OperationsTest(unittest.TestCase):
             self.assertEqual(r.run('monitor')['status'], 'success')
             r.run('monitor')
             self.assertEqual(send.call_count, 1)
+            self.assertIn('Arkhiv/', send.call_args.args[0].get_header('User-agent'))
             r.run('audit')
             r.run('monitor')
             self.assertEqual(send.call_count, 2)

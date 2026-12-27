@@ -355,7 +355,7 @@ class Runner:
             if url:
                 if not url.startswith(('https://', 'http://127.0.0.1', 'http://10.0.0.')):
                     raise ValueError('invalid notification destination')
-                req = urllib.request.Request(url, data=json.dumps({'archive': 'riot-grrrl', 'problems': problems, 'recovery': not problems}).encode(), headers={'Title': 'Riot Grrrl preservation status', 'Content-Type': 'application/json'}, method='POST')
+                req = urllib.request.Request(url, data=json.dumps({'archive': 'riot-grrrl', 'problems': problems, 'recovery': not problems}).encode(), headers={'User-Agent': 'Arkhiv/0.1 (Riot Grrrl Archive; preservation alerts)', 'Title': 'Riot Grrrl preservation status', 'Content-Type': 'application/json'}, method='POST')
                 with urllib.request.urlopen(req, timeout=15) as response:
                     if response.status not in (200, 201, 202):
                         raise RuntimeError('notification rejected')

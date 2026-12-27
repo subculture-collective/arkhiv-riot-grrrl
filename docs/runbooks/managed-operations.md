@@ -14,7 +14,8 @@ it does not copy or print database credentials.
 Before installing, replace `DATA_ROOT` in each service file with the absolute data directory on the production server (the example configuration uses `/srv/data`; set `backup_host` and `backup_root` to the backup host's SSH name and directory).
 
 Install only the six supplied service/timer pairs. Audit runs daily at 02:00,
-backup at 03:00, retention planning at 03:40, and monitoring every 15 minutes,
+backup at 03:00, retention planning at 03:40, and monitoring every 15 minutes
+(at :05, :20, :35 and :50, so it never starts together with another job and takes their shared lock),
 in America/Chicago. Updates run daily at 04:00 subject to each collection cadence; fresh restore runs monthly on the first day at 05:00. The first four timers also have initial activation delays of 30, 60,
 120 and 150 seconds. This permits an observable first scheduled run. Jobs share
 a nonblocking lock; a skipped overlap preserves the previous successful receipt.
@@ -36,7 +37,7 @@ capacity before a future pruning activation. Originals are never retention targe
 
 Monitoring compares audit/backup results and last-success ages with configured
 limits. A changed failure or recovery sends one HTTP notification when `notify_url`
-is configured. Rejected or unavailable destinations retry; a previously unconfigured
+is configured. The notification names its client, because Cloudflare answers 403 to Python's default one. Rejected or unavailable destinations retry; a previously unconfigured
 notification is sent after configuration. HTTP acceptance is delivery evidence only;
 receiver observation and user receipt require separate proof. Keep authenticated
 notification URLs out of Git. Do not enable a destination without checking its owner.
